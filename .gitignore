@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Puzzle data (AoC asks that inputs are not republished)
+data/*
+!data/.gitkeep
+
+# Old 2025 work, kept for reference only
+legacy/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Rust
+target/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
