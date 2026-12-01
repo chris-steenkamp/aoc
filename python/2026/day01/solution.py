@@ -11,4 +11,6 @@ def part1(data: str):
 
 
 def part2(data: str):
-    raise NotImplementedError
+    things = Counter(lines(data))
+
+    return prod(int(r[0]) for r in things.most_common()[-3:])

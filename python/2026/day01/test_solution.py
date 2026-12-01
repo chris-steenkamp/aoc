@@ -6,7 +6,7 @@ solution = load_solution(__file__)
 
 # Fill in the answers from the puzzle text; None skips the check.
 EXPECTED_PART1 = 186276
-EXPECTED_PART2 = None
+EXPECTED_PART2 = 193050
 
 
 @pytest.mark.skipif(EXPECTED_PART1 is None, reason="no expected answer yet")
