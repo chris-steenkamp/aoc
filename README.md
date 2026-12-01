@@ -46,5 +46,10 @@ The example is the first code block on the puzzle page. Always check `example.tx
 ## Years
 
 <!-- aoc:years:start -->
-- [2026](python/2026/README.md) (python)
+
+- [2026](python/2026/README.md) (Python)
+- [2025](https://github.com/chris-steenkamp/aoc2025) (Python)
+- [2024](https://github.com/chris-steenkamp/aoc2024) (Elixir)
+- [2023](https://github.com/chris-steenkamp/aoc2023) (Java - SpringBoot)
+- [2022](https://github.com/chris-steenkamp/aoc2022) (Python)
 <!-- aoc:years:end -->
