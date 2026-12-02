@@ -1,3 +1,4 @@
+from collections import Counter
 from functools import lru_cache
 from itertools import cycle
 
@@ -47,14 +48,28 @@ def part1(data: str):
     return distance
 
 
+def get_next_best(current: str, counts: Counter) -> tuple[str, int] | None:
+    max_distance = 0
+    max_waypoint = None
+
+    for next_best in (c for c in counts if counts[c] > 0):
+        distance = get_distance(current, next_best)
+        if distance > max_distance:
+            max_distance = distance
+            max_waypoint = next_best
+
+    return (max_waypoint, max_distance) if max_waypoint is not None else None
+
+
 def part2(data: str):
-    raise NotImplementedError
+    # data = "vrvbvg"
+    counts = Counter(data.strip())
+    current_waypoint = "r"
+    distance = 0
+    while (next_best := get_next_best(current_waypoint, counts)) is not None:
+        next_waypoint, next_distance = next_best
+        distance += next_distance + 6 * (counts[next_waypoint] - 1)
+        counts.subtract(next_waypoint * counts[next_waypoint])
+        current_waypoint = next_waypoint
 
-
-if __name__ == "__main__":
-    c = cycle(COLOURS)
-    for i in range(6):
-        current = next(c)
-        for _ in range(6):
-            n = next(c)
-            get_distance(current, n)
+    return distance
