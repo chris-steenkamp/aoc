@@ -1,0 +1,58 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "AoC: run day",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/tools/aoc_cli.py",
+            "args": ["run", "${input:day}", "-y", "${input:year}", "${input:data}"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "AoC: run day (one part)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/tools/aoc_cli.py",
+            "args": ["run", "${input:day}", "-y", "${input:year}", "-p", "${input:part}", "${input:data}"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ],
+    "inputs": [
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Day number",
+            "default": "1"
+        },
+        {
+            "id": "year",
+            "type": "promptString",
+            "description": "Year",
+            "default": "2026"
+        },
+        {
+            "id": "part",
+            "type": "pickString",
+            "description": "Part",
+            "options": ["1", "2"],
+            "default": "1"
+        },
+        {
+            "id": "data",
+            "type": "pickString",
+            "description": "Data set",
+            "options": [
+                { "label": "Example", "value": "--data=example" },
+                { "label": "Real input", "value": "--data=input" }
+            ],
+            "default": "--data=example"
+        }
+    ]
+}
