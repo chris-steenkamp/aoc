@@ -16,8 +16,11 @@ def read_input(year: int, day: int) -> str:
     return (data_dir(year, day) / "input.txt").read_text()
 
 
-def read_example(year: int, day: int) -> str:
-    return (data_dir(year, day) / "example.txt").read_text()
+def read_example(year: int, day: int, example_number: int | None = None) -> str:
+    return (
+        data_dir(year, day)
+        / f"example{str(example_number) if example_number is not None else ''}.txt"
+    ).read_text()
 
 
 def year_day_from_file(file: str | Path) -> tuple[int, int]:
@@ -33,7 +36,9 @@ def load_solution(file: str | Path) -> ModuleType:
 
 
 def load_module(path: Path) -> ModuleType:
-    spec = importlib.util.spec_from_file_location(f"solution_{path.parent.parent.name}_{path.parent.name}", path)
+    spec = importlib.util.spec_from_file_location(
+        f"solution_{path.parent.parent.name}_{path.parent.name}", path
+    )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
