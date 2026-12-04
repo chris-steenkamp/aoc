@@ -126,7 +126,7 @@ def cmd_run(args):
     solution_file = day_dir(lang, year, day) / "solution.py"
     if not solution_file.exists():
         sys.exit(f"{solution_file} not found; run `new-day` first.")
-    name = "example.txt" if args.example else "input.txt"
+    name = "example.txt" if args.example or args.data == "example" else "input.txt"
     data_file = data_dir(year, day) / name
     if not data_file.exists():
         sys.exit(f"{data_file} not found; run `fetch` first.")
@@ -280,6 +280,7 @@ def main():
     add("fetch", cmd_fetch).add_argument("-f", "--force", action="store_true")
     p = add("run", cmd_run)
     p.add_argument("-e", "--example", action="store_true")
+    p.add_argument("--data", choices=("example", "input"), default="input")
     p.add_argument("-p", "--part", type=int, choices=(1, 2))
     add("readme", cmd_readme, day=False)
 
